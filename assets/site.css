@@ -91,6 +91,21 @@ section > h2, .section-head { border-bottom: 1px solid var(--line); padding-bott
 .talks li { grid-template-columns: 6.6rem 1fr; margin: 0 0 1.15rem; }
 .talks strong { display: block; font-weight: 600; color: var(--ink); line-height: 1.45; }
 .talks span { font-size: .93rem; }
+.course h3 { margin-bottom: .3rem; text-wrap: pretty; }
+.course p, .materials { font-size: .96rem; }
+.course .grading { color: var(--muted); margin-top: .4rem; font-size: .91rem; }
+.course .reference { margin-bottom: .9rem; font-size: .91rem; }
+.course strong { color: var(--ink); margin-right: .35rem; }
+.course p + details { margin-top: .45rem; }
+.course summary { padding-block: .2rem; font-size: .92rem; font-weight: 500; }
+.materials {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .65rem 1.5rem;
+  margin: 0 0 1rem;
+}
+.materials dt { color: var(--muted); font-variant-numeric: tabular-nums; }
+.materials dd { margin: 0; }
 summary, button { cursor: pointer; }
 details > summary { width: fit-content; }
 details[open] > summary { margin-bottom: .65rem; }
@@ -158,6 +173,10 @@ footer .frame { flex-wrap: wrap; padding: 1.2rem 0; gap: .6rem 1rem; font-size: 
   .row .links { clear: both; padding-top: .18rem; gap: .5rem 1.1rem; }
   .paper .links { padding-block: .18rem; }
   .news li, .talks li { display: block; }
+  .materials { display: block; }
+  .materials dt { font-size: .91rem; }
+  .materials dd { margin-bottom: .85rem; }
+  .course summary { padding-block: .55rem; }
   time { display: block; }
   .section-head a { font-size: .87rem; }
   h2 { font-size: 1.48rem; }
