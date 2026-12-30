@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="email" viewBox="0 0 24 24">
+    <rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/>
+  </symbol>
+  <symbol id="office" viewBox="0 0 24 24">
+    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+  </symbol>
+  <symbol id="cv" viewBox="0 0 24 24">
+    <path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/>
+  </symbol>
+  <symbol id="scholar" viewBox="0 0 24 24">
+    <path d="m1 9 11-6 11 6-11 6zm4.4 2.5v5.6c4 3.3 9.2 3.3 13.2 0v-5.6M22 10v7"/>
+  </symbol>
+  <symbol id="code" viewBox="0 0 24 24">
+    <path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/>
+  </symbol>
+  <symbol id="orcid" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"/><path d="M8 10v6M8 7h.05M11.5 8H13a4 4 0 0 1 0 8h-1.5Z"/>
+  </symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24">
+    <rect x="2" y="2" width="20" height="20" rx="3"/>
+    <circle cx="7.3" cy="7" r="1.25" fill="currentColor" stroke="none"/>
+    <path d="M7.3 10.5v7M11.4 10.5v7m0-4a3 3 0 0 1 6 0v4" stroke-width="2.2"/>
+  </symbol>
+</svg>
