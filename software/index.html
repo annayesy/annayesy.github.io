@@ -3,102 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Scientific Computing Software | Anna Yesypenko</title>
-  <meta name="description" content="Code, research papers and citable releases for SlabLU, SkelFMM, hpsmultidomain and SimpleOctree for numerical simulation and fast summation.">
-  <link rel="canonical" href="https://annayesy.github.io/software/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Scientific Computing Software | Anna Yesypenko">
-  <meta property="og:description" content="Code, research papers and citable releases for SlabLU, SkelFMM, hpsmultidomain and SimpleOctree for numerical simulation and fast summation.">
-  <meta property="og:url" content="https://annayesy.github.io/software/">
-  <meta property="og:image" content="https://annayesy.github.io/assets/anna-yesypenko.webp">
-  <meta property="og:image:alt" content="Anna Yesypenko">
-  <meta name="twitter:card" content="summary">
-  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css">
-  <script defer src="/assets/site.js"></script>
+  <title>Software | Anna Yesypenko</title>
+  <link rel="canonical" href="https://annayesy.github.io/publications/">
+  <script>
+    const projects = new Map([
+      ['#slablu', '/publications/#slablu'],
+      ['#skelfmm', '/publications/#software-skelfmm'],
+      ['#hps', '/publications/#software-hps'],
+      ['#octree', '/research/#simpleoctree']
+    ]);
+    location.replace(projects.get(location.hash) || '/publications/#software');
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/publications/#software"></noscript>
 </head>
-<body class="inside">
-  <a class="skip" href="#main">Skip to content</a>
-  <header id="top">
-    <div class="frame">
-      <a href="/" class="brand"><img src="/assets/mark.svg" alt="" width="29" height="29">Anna Yesypenko</a>
-      <button class="menu" hidden type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
-      <nav id="navigation" aria-label="Main">
-        <a href="/">Home</a>
-        <a href="/research/">Research</a>
-        <a href="/publications/">Publications</a>
-        <a href="/software/" aria-current="page">Software</a>
-        <a href="/teaching/">Teaching</a>
-        <a href="/talks/">Talks</a>
-      </nav>
-    </div>
-  </header>
-  <div class="frame layout">
-    <aside id="contact" class="profile" aria-label="Anna Yesypenko’s contact information">
-      <img class="portrait" src="/assets/anna-yesypenko.webp" width="520" height="506" alt="Anna Yesypenko">
-      <p class="position">
-        <strong>Assistant Professor</strong>
-        <a href="https://math.osu.edu/people/yesypenko.1">Department of Mathematics<br>The Ohio State University</a>
-      </p>
-      <ul class="contacts">
-        <li><svg aria-hidden="true"><use href="/assets/icons.svg#office"></use></svg>MW 740 · Columbus, Ohio</li>
-        <li><svg aria-hidden="true"><use href="/assets/icons.svg#email"></use></svg><a href="mailto:yesypenko.1@osu.edu">yesypenko.1@osu.edu</a></li>
-        <li><svg aria-hidden="true"><use href="/assets/icons.svg#cv"></use></svg><a href="/cv/CV_annayesy.pdf">CV (PDF)</a></li>
-        <li><svg aria-hidden="true"><use href="/assets/icons.svg#scholar"></use></svg><a href="https://scholar.google.com/citations?user=puKC7U4AAAAJ">Google Scholar</a></li>
-        <li><svg aria-hidden="true"><use href="/assets/icons.svg#code"></use></svg><a href="https://github.com/annayesy">GitHub</a></li>
-        <li><svg aria-hidden="true"><use href="/assets/icons.svg#orcid"></use></svg><a href="https://orcid.org/0009-0008-1409-4075">ORCID</a></li>
-        <li><svg aria-hidden="true"><use href="/assets/icons.svg#linkedin"></use></svg><a href="https://www.linkedin.com/in/anna-yesypenko-8888a3272" rel="me">LinkedIn</a></li>
-      </ul>
-    </aside>
-    <main id="main">
-      <h1>Research software</h1>
-      <p>I develop software for solving partial differential equations and computing interactions among large sets of points. Each project links to its source code and a citable release on Zenodo.</p>
-      <section>
-        <h2>PDE solvers</h2>
-        <article class="row" id="slablu">
-          <a class="thumb" href="https://github.com/annayesy/slabLU"><img src="/assets/figures/slablu.webp" width="600" height="310" alt="Helmholtz solution on a half-annulus at wavenumber 96.24, computed with SlabLU." loading="lazy"></a>
-          <div>
-            <h3><a href="https://github.com/annayesy/slabLU">SlabLU</a></h3>
-            <p>A two-level sparse direct solver for elliptic PDEs in two dimensions. The Python implementation groups local solves into batches for GPUs.</p>
-            <div class="links"><a href="https://github.com/annayesy/slabLU">GitHub</a><a href="/publications/#slablu">Paper</a><a href="https://doi.org/10.5281/zenodo.11238664">Zenodo</a></div>
-          </div>
-        </article>
-        <article class="row" id="hps">
-          <a class="thumb" href="https://github.com/hpslib/hpsmultidomain"><img src="/assets/figures/hps.webp" width="520" height="399" alt="Cross-section of a Helmholtz solution on an annulus." loading="lazy"></a>
-          <div>
-            <h3><a href="https://github.com/hpslib/hpsmultidomain">hpsmultidomain</a></h3>
-            <p>A multidomain spectral collocation solver for elliptic PDEs using the hierarchical Poincaré–Steklov method. Joint work with Joseph Kump.</p>
-            <div class="links"><a href="https://github.com/hpslib/hpsmultidomain">GitHub</a><a href="/publications/#hps">Paper</a><a href="https://doi.org/10.5281/zenodo.16379968">Zenodo</a></div>
-          </div>
-        </article>
-      </section>
-      <section>
-        <h2>Fast summation and spatial trees</h2>
-        <article class="row" id="skelfmm">
-          <a class="thumb" href="https://github.com/annayesy/skelFMM"><img src="/assets/figures/skelfmm-proxy.png" width="520" height="345" alt="Red skeleton points in a box surrounded by purple proxy points." loading="lazy"></a>
-          <div>
-            <h3><a href="https://github.com/annayesy/skelFMM">SkelFMM</a></h3>
-            <p>A kernel-independent fast multipole method for adaptive point distributions in two and three dimensions. It uses recursive skeletonization and batched GPU operations.</p>
-            <div class="links"><a href="https://github.com/annayesy/skelFMM">GitHub</a><a href="/publications/#skelfmm">Paper</a><a href="https://doi.org/10.5281/zenodo.14613533">Zenodo</a></div>
-          </div>
-        </article>
-        <article class="row" id="octree">
-          <a class="thumb" href="https://github.com/annayesy/simpleoctree"><img src="/assets/figures/simpleoctree.png" width="421" height="413" alt="An adaptive quadtree with neighboring boxes at different levels in green." loading="lazy"></a>
-          <div>
-            <h3><a href="https://github.com/annayesy/simpleoctree">SimpleOctree</a></h3>
-            <p>A Python package for building adaptive quadtrees and octrees. Neighboring boxes differ by at most one level of refinement.</p>
-            <div class="links"><a href="https://github.com/annayesy/simpleoctree">GitHub</a><a href="https://doi.org/10.5281/zenodo.14613403">Zenodo</a></div>
-          </div>
-        </article>
-      </section>
-    </main>
-  </div>
-  <footer>
-    <div class="frame">
-      <span>© 2026 Anna Yesypenko</span>
-      <a href="/#students">Prospective students</a>
-      <a href="#top">Back to top ↑</a>
-    </div>
-  </footer>
+<body>
+  <p>Research software is now listed on the <a href="/publications/#software">Publications page</a>.</p>
 </body>
 </html>
