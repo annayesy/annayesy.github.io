@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randomized Linear Algebra and Fast PDE Solvers | Anna Yesypenko</title>
+  <meta name="description" content="Research on randomized recovery of hierarchical matrices, domain decomposition, GPU-accelerated elliptic solvers, and fast multipole methods at Ohio State.">
+  <link rel="canonical" href="https://annayesy.github.io/research/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Randomized Linear Algebra and Fast PDE Solvers | Anna Yesypenko">
+  <meta property="og:description" content="Research on randomized recovery of hierarchical matrices, domain decomposition, GPU-accelerated elliptic solvers, and fast multipole methods at Ohio State.">
+  <meta property="og:url" content="https://annayesy.github.io/research/">
+  <meta property="og:image" content="https://annayesy.github.io/assets/anna-yesypenko.webp">
+  <meta property="og:image:alt" content="Anna Yesypenko">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body class="inside">
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="top">
+    <div class="frame">
+      <a href="/" class="brand"><img src="/assets/mark.svg" alt="" width="29" height="29">Anna Yesypenko</a>
+      <button class="menu" hidden type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+      <nav id="navigation" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/publications/">Publications</a>
+        <a href="/teaching/">Teaching</a>
+        <a href="/talks/">Talks</a>
+      </nav>
+    </div>
+  </header>
+  <div class="frame layout">
+    <main id="main">
+      <h1>Research</h1>
+      <p>Solving a partial differential equation (PDE) on a fine grid can lead to a linear system with millions of unknowns. I study how the geometry of a problem and the structure of its matrices can reduce the work and memory required to solve it.</p>
+
+      <section class="topic" id="recovery">
+        <h2>Randomized numerical linear algebra</h2>
+        <figure><img src="/assets/figures/h2-recovery.webp" width="520" height="338" alt="Helmholtz surface density on a wiggly torus and the field on a plane below it."><figcaption>Helmholtz scattering on a wiggly torus. The colors show the surface density and the field on a plane.</figcaption></figure>
+        <p>For some matrices, applying the matrix and its adjoint to vectors is much cheaper than computing all the entries. How many matrix–vector products do we need to recover a useful approximation?</p>
+        <p>In my <a href="/publications/#h2-recovery">work on ℋ² matrices</a>, I study two ways of sampling a matrix across a hierarchy. One reuses a single batch of random samples at every level. The other draws fresh samples at each level. For this second method, I bound the expected error relative to the best approximation with the prescribed structure.</p>
+        <p>We also use random samples to <a href="/publications/#rsrs">compress and factor a hierarchical matrix simultaneously</a>. For block low-rank matrices, we developed <a href="/publications/#tagging">tagging</a>, a way to combine samples so that nearby interactions cancel, leaving the distant interactions we want to compress.</p>
+      </section>
+
+      <section class="topic" id="solvers">
+        <h2>Fast solvers for elliptic PDEs</h2>
+        <figure><img src="/assets/figures/overlap.webp" width="600" height="406" alt="Twisted torus used for a three-dimensional Helmholtz problem." loading="lazy"><figcaption>A twisted torus used to test domain decomposition in three dimensions.</figcaption></figure>
+        <p>Discretizing an elliptic PDE often gives a sparse matrix, but factoring it can create large dense blocks. I design solvers that use the low-rank structure within these blocks to reduce memory use and computation.</p>
+        <p>In <a href="/publications/#slablu">SlabLU</a>, we use randomized sampling to compress the dense blocks that arise when we eliminate interior unknowns.</p>
+        <p>Geometry also reveals low-rank structure. With Simon Dirckx and Per-Gunnar Martinsson, I developed an <a href="/publications/#overlap">overlapping domain decomposition method</a> that transfers solutions between separated interfaces. The resulting transfer operators have smooth kernels, so we can compress their matrices efficiently. We tested the method on 3D problems with up to 28 million degrees of freedom.</p>
+        <p>The block structure of the <a href="/publications/#hps">hierarchical Poincaré–Steklov discretization</a> lets us solve independent local problems in parallel on GPUs. Only the interface unknowns remain in the global sparse system.</p>
+        <div class="links"><a href="https://github.com/annayesy/slabLU">SlabLU software</a><a href="/publications/#software-hps">HPS software</a></div>
+      </section>
+
+      <section class="topic" id="multipole">
+        <h2>Fast multipole methods</h2>
+        <figure><img src="/assets/figures/skelfmm.png" width="520" height="386" alt="Adaptive quadtree around a curve with a box and its neighbors in green." loading="lazy"><figcaption>A quadtree for points along a curve. Green marks the neighborhood of a box.</figcaption></figure>
+        <p>To compute the field generated by many particles, a direct calculation sums contributions from every source at every target. The fast multipole method groups distant sources and approximates their combined effect.</p>
+        <p>With Chao Chen and Per-Gunnar Martinsson, I developed <a href="/publications/#skelfmm">a fast multipole method based on strong recursive skeletonization</a>. We select representative points, called skeletons, and organize the computation using just the neighbors of each box at each level. The method adapts to nonuniform point distributions in two and three dimensions.</p>
+        <div class="links"><a href="/publications/#software-skelfmm">SkelFMM software</a><a id="simpleoctree" href="https://github.com/annayesy/simpleoctree">SimpleOctree</a></div>
+      </section>
+    </main>
+    <aside id="contact" class="profile" aria-label="Anna Yesypenko’s contact information">
+      <img class="portrait" src="/assets/anna-yesypenko.webp" width="520" height="506" alt="Anna Yesypenko">
+      <p class="position">
+        <strong>Assistant Professor</strong>
+        <a href="https://math.osu.edu/people/yesypenko.1">Department of Mathematics<br>The Ohio State University</a>
+      </p>
+      <ul class="contacts">
+        <li><svg aria-hidden="true"><use href="/assets/icons.svg#office"></use></svg>MW 740 · Columbus, Ohio</li>
+        <li><svg aria-hidden="true"><use href="/assets/icons.svg#email"></use></svg><a href="mailto:yesypenko.1@osu.edu">yesypenko.1@osu.edu</a></li>
+        <li><svg aria-hidden="true"><use href="/assets/icons.svg#cv"></use></svg><a href="/cv/CV_annayesy.pdf">CV (PDF)</a></li>
+        <li><svg aria-hidden="true"><use href="/assets/icons.svg#scholar"></use></svg><a href="https://scholar.google.com/citations?user=puKC7U4AAAAJ">Google Scholar</a></li>
+        <li><svg aria-hidden="true"><use href="/assets/icons.svg#code"></use></svg><a href="https://github.com/annayesy">GitHub</a></li>
+        <li><svg aria-hidden="true"><use href="/assets/icons.svg#orcid"></use></svg><a href="https://orcid.org/0009-0008-1409-4075">ORCID</a></li>
+        <li><svg aria-hidden="true"><use href="/assets/icons.svg#linkedin"></use></svg><a href="https://www.linkedin.com/in/anna-yesypenko-8888a3272" rel="me">LinkedIn</a></li>
+      </ul>
+    </aside>
+  </div>
+  <footer>
+    <div class="frame">
+      <span>© 2026 Anna Yesypenko</span>
+      <a href="/#students">Prospective students</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

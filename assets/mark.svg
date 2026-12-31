@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Hierarchical matrix</title>
+  <path fill="#214d76" d="M17 0h15v15H17zM0 17h15v15H0z"/>
+  <path fill="#7398b8" d="M8.5 0H15v6.5H8.5zM0 8.5h6.5V15H0zM25.5 17H32v6.5h-6.5zM17 25.5h6.5V32H17z"/>
+  <path fill="#b13e31" d="M0 0h6.5v6.5H0zM8.5 8.5H15V15H8.5zM17 17h6.5v6.5H17zM25.5 25.5H32V32h-6.5z"/>
+</svg>
